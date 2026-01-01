@@ -1,15 +1,22 @@
 import React from "react";
+import { useNavigate } from 'react-router-dom';
+
 
 function Header() {
+  const navigate = useNavigate();
+  function goHome() {
+    navigate("/");
+  }
     return(
         <div className="Header">
          <header className="d-flex justify-content-between align-items-center p-3 mb-4 border-bottom">
           <div className="d-flex align-items-center">
             <img
-              className="me-3"
+              className="logo"
               src="/images/logo.png"
               alt="book logo"
-              style={{ height:"200px" }}
+              onClick={() => goHome()}
+
             />
           </div>
           <nav className="nav nav-pills">

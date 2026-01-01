@@ -37,34 +37,60 @@
   }
 }
 
-.thin-white-line {
+/*.thin-white-line {
   height: 0.1px;
   background-color: white;
   width: 100%;
   margin: 0px 0;
-}
+}*/
 
 .Dashboard, .Header {
-  background-color: rgb(255, 170, 163);
   margin: 0;
-  padding-bottom: 110px;
+  padding-bottom: 10px;
+}
+
+.Header {
+    background: linear-gradient(
+    to bottom,
+    #ffb3aa 0%,
+    #ffd6d1 60%,
+    #fff4f2 100%
+  );
+}
+
+.Dashboard {
+  background-color: #fff4f2;
+}
+
+.Dashboard .add:hover {
+  transform: translateY(-3px);
+  color: rgba(0, 85, 92, 0.5);
+}
+
+.Dashboard h1 {
+  color: rgba(0, 85, 92, 0.7);
+}
+.Dashboard .para {
+    color: rgba(0, 85, 92, 0.5);
+    font-weight: 350;
 }
 
 .Footer footer {
-  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: rgb(255, 170, 163);
-  color: rgb(255, 170, 163);
+  background-color: #ffd6d1 ;
+  color: rgba(0, 85, 92, 0.7);
+  font-weight: bold;
   text-align: center;
-  padding: 10px 0;
+  padding: 5px;
+  margin-top: 0px;
   z-index: 1000;
 }
 
 .logo {
-  width: 50px;
-  height: 50px;
+  width: 150px;
+  height: 150px;
 }
 
 .pink {
@@ -72,7 +98,7 @@
 }
 
 .Header {
-  height: 24vh;
+  height: 19vh;
 }
 
 .Header nav a {
@@ -1271,6 +1297,7 @@
   color: rgb(134, 167, 136);
   border: 2px solid rgba(134, 167, 136, 0.3);
   padding: 0.8rem 2rem;
+  margin-bottom: 50px;
   border-radius: 25px;
   font-weight: 600;
   font-size: 1rem;

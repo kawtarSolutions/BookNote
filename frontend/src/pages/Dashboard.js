@@ -31,13 +31,13 @@ function Dashboard() {
      <div className="thin-white-line"></div>
       <div className="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
         <main className="px-3">
-          <h1 className="display-1 fw-bold mb-4 text-light">
+          <h1 className="display-1 fw-bold mb-4">
             Remember What You Read
           </h1>
-          <p className="lead fs-4 text-light">
+          <p className="para lead fs-4">
             Keep track of the books you've finished, capture your thoughts, and build a personal library of insights. Your reading journey—organized, searchable, and always at your fingertips.
           </p>
-          <p className="lead">
+          <p className="add">
             <a href="/add-book" className="btn btn-lg btn-light fw-bold border-white bg-white pink">
                <AddCircleOutlineOutlinedIcon /> Add your book
             </a>

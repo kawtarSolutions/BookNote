@@ -1,62 +1,95 @@
 import React, { useState } from "react";
 import { bookService } from "../services/bookService";
-import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap/dist/css/bootstrap.min.css";
+import { useNavigate } from "react-router-dom";
 
 function AddBook() {
-  // State to manage form data
   const [bookData, setBookData] = useState({
-     title: '',
-     authorName: '',
-     rating: '',
-     review: '',
-      isbn: '',
+    title: "",
+    authorName: "",
+    rating: "",
+    review: "",
+    isbn: "",
   });
 
-  // State for form submission status
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(null);
 
+  const navigate = useNavigate();
+
   // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setBookData(prev => ({
+    setBookData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
-  // Handle form submission
+  // Validation logic (NO layout impact)
+  const validateForm = () => {
+    const lettersOnly = /^[A-Za-z\s]+$/;
+    const isbnRegex = /^(?:\d{10}|\d{13})$/;
+
+    // Required fields
+    for (let key in bookData) {
+      if (!bookData[key].toString().trim()) {
+        return "All fields are required.";
+      }
+    }
+
+    if (!lettersOnly.test(bookData.title)) {
+      return "Book title must contain letters only.";
+    }
+
+    if (!lettersOnly.test(bookData.authorName)) {
+      return "Author name must contain letters only.";
+    }
+
+    if (!isbnRegex.test(bookData.isbn)) {
+      return "ISBN must be exactly 10 or 13 digits.";
+    }
+
+    const rating = Number(bookData.rating);
+    if (isNaN(rating) || rating < 0 || rating > 5) {
+      return "Rating must be a number between 0 and 5.";
+    }
+
+    return null;
+  };
+
+  // Handle submit
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
     setSuccess(false);
 
-    // STEP 1: Get all form data (already collected in bookData state)
-    console.log('Collected form data:', bookData);
+    const validationError = validateForm();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    setLoading(true);
 
     try {
-      // STEP 2: Submit the collected data to your function
       const response = await bookService.createNewBook(bookData);
-      
-      // Handle success
+      console.log("Book created:", response.data);
+
       setSuccess(true);
-      console.log('Book created successfully:', response.data);
-      
-      // Reset form
+
       setBookData({
-        title: '',
-        authorName: '',
-        rating: '',
-        review: '',
-        isbn: '',
+        title: "",
+        authorName: "",
+        rating: "",
+        review: "",
+        isbn: "",
       });
 
+      navigate("/");
     } catch (err) {
-      // Handle error
-      setError(err.message || 'Failed to create book');
-      console.error('Error creating book:', err);
+      setError(err.message || "Failed to create book");
     } finally {
       setLoading(false);
     }
@@ -67,14 +100,24 @@ function AddBook() {
       <div className="container py-5">
         <div className="row justify-content-center">
           <div className="col-lg-6 col-md-8">
+
             {/* Header Section */}
             <div className="text-center mb-4">
               <div className="book-header-icon">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="rgb(134, 167, 136)" strokeWidth="2"/>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="rgb(134, 167, 136)" strokeWidth="2"/>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"
+                    stroke="rgb(134, 167, 136)"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                    stroke="rgb(134, 167, 136)"
+                    strokeWidth="2"
+                  />
                 </svg>
               </div>
+
               <h1 className="display-6 fw-bold book-header-title">
                 Add Your New Book
               </h1>
@@ -84,12 +127,15 @@ function AddBook() {
             </div>
 
             <div className="card form-card">
+
               {/* Success Message */}
               {success && (
                 <div className="alert-success-custom" role="alert">
                   <div className="d-flex align-items-center">
                     <span className="alert-icon">✓</span>
-                    <span className="fw-semibold">Book added successfully!</span>
+                    <span className="fw-semibold">
+                      Book added successfully!
+                    </span>
                   </div>
                 </div>
               )}
@@ -99,18 +145,18 @@ function AddBook() {
                 <div className="alert-error-custom" role="alert">
                   <div className="d-flex align-items-center">
                     <span className="alert-icon">⚠</span>
-                    <span className="fw-semibold">Error: {error}</span>
+                    <span className="fw-semibold">
+                      Error: {error}
+                    </span>
                   </div>
                 </div>
               )}
 
               <form onSubmit={handleSubmit}>
-                {/* Title Field */}
+                {/* Title */}
                 <div className="mb-4">
                   <label htmlFor="title" className="form-label">
-                    <span className="label-icon">📖</span>
                     <span>Book Title</span>
-                    <span className="required">*</span>
                   </label>
                   <input
                     type="text"
@@ -124,12 +170,10 @@ function AddBook() {
                   />
                 </div>
 
-                {/* Author Field */}
+                {/* Author */}
                 <div className="mb-4">
                   <label htmlFor="authorName" className="form-label">
-                    <span className="label-icon">✍️</span>
                     <span>Author</span>
-                    <span className="required">*</span>
                   </label>
                   <input
                     type="text"
@@ -143,28 +187,29 @@ function AddBook() {
                   />
                 </div>
 
-                {/* Rating and ISBN Row */}
+                {/* Rating & ISBN */}
                 <div className="row form-row">
                   <div className="col-md-6">
                     <label htmlFor="rating" className="form-label">
-                      <span className="label-icon">⭐</span>
-                      <span>Rating (1-10)</span>
+                      <span>Rating (0–5)</span>
                     </label>
                     <input
                       type="number"
                       className="form-control form-control-lg"
                       id="rating"
                       name="rating"
-                      min="1"
-                      max="10"
+                      min="0"
+                      max="5"
+                      step="0.1"
                       value={bookData.rating}
                       onChange={handleChange}
-                      placeholder="Rate 1-10"
+                      placeholder="Rate 0–5"
+                      required
                     />
                   </div>
+
                   <div className="col-md-6">
                     <label htmlFor="isbn" className="form-label">
-                      <span className="label-icon">🔢</span>
                       <span>ISBN</span>
                     </label>
                     <input
@@ -175,14 +220,14 @@ function AddBook() {
                       value={bookData.isbn}
                       onChange={handleChange}
                       placeholder="Enter ISBN..."
+                      required
                     />
                   </div>
                 </div>
 
-                {/* Review Field */}
+                {/* Review */}
                 <div className="mb-4">
                   <label htmlFor="review" className="form-label">
-                    <span className="label-icon">📝</span>
                     <span>Your Review</span>
                   </label>
                   <textarea
@@ -193,30 +238,34 @@ function AddBook() {
                     value={bookData.review}
                     onChange={handleChange}
                     placeholder="Share your thoughts about this book..."
-                  ></textarea>
+                    required
+                  />
                 </div>
 
-                {/* Submit Button */}
+                {/* Submit */}
                 <div className="d-grid">
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     className="btn btn-lg form-submit"
                     disabled={loading}
                   >
                     {loading ? (
                       <span className="d-flex align-items-center justify-content-center">
-                        <span className="spinner-border spinner-border-sm loading-spinner" role="status"></span>
+                        <span
+                          className="spinner-border spinner-border-sm loading-spinner"
+                          role="status"
+                        ></span>
                         Adding Book...
                       </span>
                     ) : (
                       <span className="d-flex align-items-center justify-content-center">
-                        <span className="btn-icon">📚</span>
                         Add Book
                       </span>
                     )}
                   </button>
                 </div>
               </form>
+
             </div>
           </div>
         </div>

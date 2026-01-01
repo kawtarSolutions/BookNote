@@ -1,9 +1,10 @@
 import React from "react";
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function Footer() {
        return (
        <div className= "Footer">   
-        <footer className="mt-auto text-white-50">
+        <footer>
           <p>Book notes website <strong>©2025</strong></p>
         </footer>
 
